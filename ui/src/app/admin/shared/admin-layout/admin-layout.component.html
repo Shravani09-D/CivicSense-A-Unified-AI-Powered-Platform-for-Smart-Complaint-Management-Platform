@@ -1,0 +1,33 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">CivicSense</h2>
+
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/manage-complaints" routerLinkActive="active">Manage Complaints</a>
+      <a routerLink="/admin/manage-users" routerLinkActive="active">Manage Users</a>
+      <a routerLink="/admin/area-status" routerLinkActive="active">Area Status</a>
+      <a routerLink="/admin/reports" routerLinkActive="active">Reports</a>
+      <!-- <a routerLink="/admin/settings" routerLinkActive="active">Settings</a> -->
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <h2>{{ pageTitle }}</h2>
+
+      <div class="topbar-right">
+        <span>Welcome Back, <strong>{{ adminName }}</strong></span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

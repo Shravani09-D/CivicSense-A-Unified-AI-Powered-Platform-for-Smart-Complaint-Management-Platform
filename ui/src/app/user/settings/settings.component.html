@@ -1,0 +1,187 @@
+<div class="settings-page">
+
+  <div class="settings-tabs">
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'appearance'"
+      (click)="setTab('appearance')"
+    >
+      🎨 Appearance
+    </button>
+
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'notifications'"
+      (click)="setTab('notifications')"
+    >
+      🔔 Notifications
+    </button>
+
+    <button
+      class="tab-btn"
+      [class.active]="activeTab === 'security'"
+      (click)="setTab('security')"
+    >
+      🔐 Security
+    </button>
+  </div>
+
+  <!-- Appearance Tab -->
+  <div class="settings-card" *ngIf="activeTab === 'appearance'">
+    <h2>🎨 Appearance</h2>
+    <p class="card-subtitle">Customize the look and feel of the application.</p>
+
+    <div class="setting-row">
+      <div class="setting-content">
+        <h4>Theme</h4>
+        <p>Choose between light and dark mode</p>
+      </div>
+
+      <div class="option-group">
+        <button
+          class="option-btn"
+          [class.selected]="theme === 'light'"
+          (click)="setTheme('light')"
+        >
+          ☀ Light
+        </button>
+
+        <button
+          class="option-btn"
+          [class.selected]="theme === 'dark'"
+          (click)="setTheme('dark')"
+        >
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-content">
+        <h4>Font Size</h4>
+        <p>Adjust text size for readability</p>
+      </div>
+
+      <div class="option-group">
+        <button
+          class="option-btn"
+          [class.selected]="fontSize === 'small'"
+          (click)="setFontSize('small')"
+        >
+          Small
+        </button>
+
+        <button
+          class="option-btn"
+          [class.selected]="fontSize === 'medium'"
+          (click)="setFontSize('medium')"
+        >
+          Medium
+        </button>
+
+        <button
+          class="option-btn"
+          [class.selected]="fontSize === 'large'"
+          (click)="setFontSize('large')"
+        >
+          Large
+        </button>
+      </div>
+    </div>
+
+    <button class="save-btn" (click)="saveAppearance()">💾 Save Appearance</button>
+  </div>
+
+  <!-- Notifications Tab -->
+  <div class="settings-card" *ngIf="activeTab === 'notifications'">
+    <h2>🔔 Notifications</h2>
+    <p class="card-subtitle">Choose which updates you want to receive.</p>
+
+    <div class="setting-row">
+      <div class="setting-content">
+        <h4>Email Alerts</h4>
+        <p>Receive general system notifications by email.</p>
+      </div>
+
+      <label class="checkbox-wrap">
+        <input type="checkbox" [(ngModel)]="emailAlerts" />
+        <span class="custom-check"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-content">
+        <h4>High Priority Alerts</h4>
+        <p>Get notified instantly for urgent complaints.</p>
+      </div>
+
+      <label class="checkbox-wrap">
+        <input type="checkbox" [(ngModel)]="highPriorityAlerts" />
+        <span class="custom-check"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-content">
+        <h4>Complaint Updates</h4>
+        <p>Receive updates when complaint status changes.</p>
+      </div>
+
+      <label class="checkbox-wrap">
+        <input type="checkbox" [(ngModel)]="complaintUpdates" />
+        <span class="custom-check"></span>
+      </label>
+    </div>
+
+    <button class="save-btn" (click)="saveNotifications()">💾 Save Preferences</button>
+  </div>
+
+  <!-- Security Tab -->
+  <div class="settings-card" *ngIf="activeTab === 'security'">
+    <h2>🔐 Security</h2>
+    <p class="card-subtitle">Manage your account security settings.</p>
+
+    <div class="security-form">
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password" placeholder="Enter current password" />
+      </div>
+
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" placeholder="Enter new password" />
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" placeholder="Confirm new password" />
+      </div>
+    </div>
+
+    <div class="setting-row toggle-row">
+      <div class="setting-content">
+        <h4>Two-Factor Authentication</h4>
+        <p>Add an extra layer of security to your account.</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="twoFactorAuth" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row toggle-row">
+      <div class="setting-content">
+        <h4>Login Alerts</h4>
+        <p>Receive alerts whenever a new login is detected.</p>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" [(ngModel)]="loginAlerts" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <button class="save-btn" (click)="saveSecurity()">💾 Save Security</button>
+  </div>
+</div>

@@ -1,0 +1,246 @@
+<div class="dashboard-page">
+  <!-- Summary -->
+  <section class="stats-grid">
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Total Complaints</h4>
+        <span class="stat-dot neutral-dot"></span>
+      </div>
+      <p class="stat-number">{{ totalComplaints }}</p>
+      <small>Overall complaints in the system</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Pending</h4>
+        <span class="stat-dot pending-dot"></span>
+      </div>
+      <p class="stat-number pending-text">{{ pendingComplaints }}</p>
+      <small>Awaiting action</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Resolved</h4>
+        <span class="stat-dot resolved-dot"></span>
+      </div>
+      <p class="stat-number resolved-text">{{ resolvedComplaints }}</p>
+      <small>Successfully completed</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>In Progress</h4>
+        <span class="stat-dot progress-dot"></span>
+      </div>
+      <p class="stat-number progress-text">{{ progressComplaints }}</p>
+      <small>Currently being handled</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Total Users</h4>
+        <span class="stat-dot users-dot"></span>
+      </div>
+      <p class="stat-number">{{ totalUsers }}</p>
+      <small>Registered platform users</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>High Priority</h4>
+        <span class="stat-dot high-dot"></span>
+      </div>
+      <p class="stat-number high-text">{{ highPriority }}</p>
+      <small>Urgent complaints needing attention</small>
+    </div>
+  </section>
+
+  <!-- AI Layer -->
+
+  <section class="card ai-stress-card">
+    <div class="ai-header">
+      <div>
+        <h3>AI Stress Analysis</h3>
+        <p>Predict area stress level based on complaint activity.</p>
+      </div>
+    </div>
+
+    <div class="ai-controls">
+
+  <!-- Search Area -->
+  <div class="search-group">
+  <label for="areaSearch">Search Area</label>
+  <input
+    id="areaSearch"
+    type="text"
+    placeholder="Type area name..."
+    [(ngModel)]="searchArea"
+    (input)="filterAreas()"
+    (keyup.enter)="predictSelectedArea()"
+    class="search-input"
+    list="areaSuggestions"
+  />
+
+  <datalist id="areaSuggestions">
+    <option *ngFor="let area of filteredAreas" [value]="area"></option>
+  </datalist>
+</div>
+
+  <!-- Predict Button -->
+  <div class="button-group">
+    <button
+      type="button"
+      class="predict-btn"
+      (click)="predictSelectedArea()"
+    >
+      Predict Stress
+    </button>
+  </div>
+    </div>
+
+    <div *ngIf="isStressLoading" class="loading-box">
+      Calculating stress level...
+    </div>
+
+    <div *ngIf="!isStressLoading && stressData" class="stress-grid">
+  <div class="stress-box area-box">
+    <div class="stress-icon">📍</div>
+    <div class="stress-content">
+      <span class="stress-label">Selected Area</span>
+      <h4>{{ stressData.area }}</h4>
+      <p>Area chosen for AI prediction</p>
+    </div>
+  </div>
+
+  <div class="stress-box score-box">
+    <div class="stress-icon">📊</div>
+    <div class="stress-content">
+      <span class="stress-label">Stress Score</span>
+      <h4>{{ stressData?.stress_Score }}</h4>
+      <p>Calculated from complaint activity</p>
+    </div>
+  </div>
+
+  <div class="stress-box level-box">
+    <div class="stress-icon">⚠️</div>
+    <div class="stress-content">
+      <span class="stress-label">Stress Level</span>
+
+      <span
+        class="stress-pill"
+        [ngClass]="{
+          'low': stressData.predicted_Stress_Level === 'Low',
+          'medium': stressData.predicted_Stress_Level === 'Medium',
+          'high': stressData.predicted_Stress_Level === 'High'
+        }"
+      >
+        {{ stressData?.predicted_Stress_Level }}
+      </span>
+
+      <p>Predicted AI severity status</p>
+    </div>
+  </div>
+</div>
+
+    <div *ngIf="!isStressLoading && stressError" class="error-box">
+      {{ stressError }}
+    </div>
+    
+  </section>
+
+  <!-- Trend -->
+  <section class="card full-width-card">
+    <div class="section-header">
+      <div>
+        <h3>Complaint Trend</h3>
+        <p>Track complaint activity across the week.</p>
+      </div>
+    </div>
+    <div class="chart-wrap trend-chart-wrap">
+      <canvas #trendChartCanvas></canvas>
+    </div>
+  </section>
+
+  <!-- Charts -->
+  <section class="chart-grid">
+    <div class="card chart-card">
+      <div class="section-header">
+        <div>
+          <h3>Complaint Status</h3>
+          <p>Pending, resolved, and in progress distribution.</p>
+        </div>
+      </div>
+      <div class="chart-wrap doughnut-wrap">
+        <canvas #statusChartCanvas></canvas>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="section-header">
+        <div>
+          <h3>Area Wise Complaints</h3>
+          <p>Compare complaint count across wards.</p>
+        </div>
+      </div>
+      <div class="chart-wrap bar-wrap">
+        <canvas #areaChartCanvas></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent complaints -->
+  <section class="card table-card">
+    <div class="section-header">
+      <div>
+        <h3>Recent Complaints</h3>
+        <p>Latest complaints submitted by users.</p>
+      </div>
+      <span class="count-badge">{{ recentComplaints.length }} Records</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Category</th>
+            <th>Area</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let complaint of recentComplaints">
+            <td class="id-cell">{{ complaint.id }}</td>
+            <td>{{ complaint.user }}</td>
+            <td>{{ complaint.category }}</td>
+            <td>{{ complaint.area }}</td>
+            <td>
+              <span class="badge" [ngClass]="{
+                  'priority-high': complaint.priority === 'High',
+                  'priority-medium': complaint.priority === 'Medium',
+                  'priority-low': complaint.priority === 'Low'
+                }">
+                {{ complaint.priority }}
+              </span>
+            </td>
+            <td>
+              <span class="badge" [ngClass]="{
+                  'status-pending': complaint.status === 'Pending',
+                  'status-progress': complaint.status === 'In Progress',
+                  'status-resolved': complaint.status === 'Resolved'
+                }">
+                {{ complaint.status }}
+              </span>
+            </td>
+            <td>{{ complaint.date }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

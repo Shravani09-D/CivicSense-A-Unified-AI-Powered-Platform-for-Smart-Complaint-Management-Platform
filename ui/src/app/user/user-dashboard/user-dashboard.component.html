@@ -1,0 +1,82 @@
+<div class="dashboard-page">
+  <section class="stats-grid">
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Total Reports</h4>
+        <span class="stat-dot neutral-dot"></span>
+      </div>
+      <p class="stat-number">{{ dashboard.totalReports }}</p>
+      <small>All complaints submitted</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Pending</h4>
+        <span class="stat-dot pending-dot"></span>
+      </div>
+      <p class="stat-number pending-text">{{ dashboard.pendingReports }}</p>
+      <small>Waiting for action</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>Resolved</h4>
+        <span class="stat-dot resolved-dot"></span>
+      </div>
+      <p class="stat-number resolved-text">{{ dashboard.resolvedReports }}</p>
+      <small>Successfully completed</small>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-top">
+        <h4>In Progress</h4>
+        <span class="stat-dot progress-dot"></span>
+      </div>
+      <p class="stat-number progress-text">{{ dashboard.progressReports }}</p>
+      <small>Currently being processed</small>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="card chart-card">
+      <div class="section-header">
+        <h3>Complaint Statistics</h3>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="complaintChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card recent-card">
+      <div class="section-header">
+        <h3>Recent Reports</h3>
+      </div>
+
+      <div *ngIf="dashboard.reports.length > 0; else noReports">
+        <div class="recent-item" *ngFor="let report of dashboard.reports.slice(0, 5)">
+          <div class="recent-info">
+            <h4>{{ report.title || 'Complaint' }}</h4>
+            <p>{{ report.area || 'No details available' }}</p>
+          </div>
+
+          <span
+            class="status-badge"
+            [ngClass]="{
+              'pending-badge': report.status === 'Pending',
+              'resolved-badge': report.status === 'Resolved',
+              'progress-badge': report.status === 'In Progress'
+            }"
+          >
+            {{ report.status }}
+          </span>
+        </div>
+      </div>
+
+      <ng-template #noReports>
+        <div class="empty-state">
+          <p>No reports found.</p>
+        </div>
+      </ng-template>
+    </div>
+  </section>
+</div>

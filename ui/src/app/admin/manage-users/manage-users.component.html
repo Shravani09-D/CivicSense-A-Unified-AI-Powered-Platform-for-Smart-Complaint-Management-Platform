@@ -1,0 +1,76 @@
+<div class="page">
+
+  <section class="card filter-card">
+    <div class="filters">
+      <input
+        type="text"
+        class="input search-input"
+        placeholder="Search by name, email, or phone..."
+        [(ngModel)]="searchText"
+      />
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-header">
+      <h3>All Users</h3>
+      <span class="count-badge">{{ filteredUsers.length }} Records</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Total Complaints</th>
+            <th>Status</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+  <tr *ngFor="let user of filteredUsers">
+    <td class="id-cell">{{ user.userId }}</td>
+    <td>{{ user.name }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.complaints }}</td>
+
+    <td>
+      <span
+        class="badge"
+        [ngClass]="{
+          'active-badge': user.status === 'Active',
+          'inactive-badge': user.status === 'Inactive'
+        }"
+      >
+        {{ user.status }}
+      </span>
+    </td>
+
+    <td class="actions-col">
+  <div class="action-group">
+    <button class="action-btn view-btn" (click)="viewUser(user.userId)">
+      View
+    </button>
+
+    <button
+      class="action-btn"
+      [ngClass]="user.status === 'Active' ? 'block-btn' : 'unblock-btn'"
+      (click)="toggleUserStatus(user)"
+    >
+      {{ user.status === 'Active' ? 'Block' : 'Unblock' }}
+    </button>
+  </div>
+</td>
+  </tr>
+
+  <tr *ngIf="filteredUsers.length === 0">
+    <td colspan="6" class="empty-state">No users found.</td>
+  </tr>
+</tbody>
+      </table>
+    </div>
+  </section>
+</div>

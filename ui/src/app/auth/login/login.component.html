@@ -1,0 +1,66 @@
+<div class="auth-container">
+
+  <!-- LEFT BRAND PANEL -->
+  <div class="left-panel">
+    <h1>CivicSense</h1>
+
+    <h2>
+      Understanding public anger <br>
+      before it becomes a crisis.
+    </h2>
+
+    <ul>
+      <li>✔ AI-based anger & stress analysis</li>
+      <li>✔ Area-wise civic issue monitoring</li>
+      <li>✔ Severity-based prioritization</li>
+      <li>✔ Secure role-based access</li>
+    </ul>
+
+    <p class="footer">© 2026 CivicSense. All rights reserved.</p>
+  </div>
+
+  <!-- RIGHT AUTH PANEL -->
+  <div class="right-panel">
+    <div class="card">
+
+      <h2>Welcome to CivicSense</h2>
+      <p class="sub">
+        Sign in to report issues or monitor civic stress levels.
+      </p>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="active">Login</button>
+        <button routerLink="/register">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="name@example.com">
+
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder=".........">
+
+        <div class="forgot-link">
+          <a routerLink="/forgot-password">Forgot Password?</a>
+        </div>
+
+        <button class="btn-primary" type="submit">
+          Sign In →
+        </button>
+      </form>
+
+      <!-- TERMS TEXT (NO MODAL) -->
+      <p class="terms">
+        By clicking Sign In, you agree to our
+        Terms & Conditions
+        and
+        Privacy Policy.
+      </p>
+
+    </div>
+  </div>
+
+</div>

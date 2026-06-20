@@ -1,0 +1,56 @@
+<!-- Floating Chat Button -->
+<button class="chat-toggle-btn" (click)="toggleChat()" *ngIf="!isOpen">
+  💬
+</button>
+
+<!-- Chat Window -->
+<div class="chatbot-container" *ngIf="isOpen">
+
+  <div class="chatbot-header">
+    <div>
+      <h3>CivicSense Assistant</h3>
+      <span>Online Help Bot</span>
+    </div>
+    <button class="close-btn" (click)="closeChat()">✕</button>
+  </div>
+
+  <!-- ✅ IMPORTANT: scroll container -->
+  <div class="chatbot-body" #chatContainer>
+    <div
+      class="message"
+      *ngFor="let message of messages"
+      [ngClass]="message.sender"
+    >
+      <div class="message-text">{{ message.text }}</div>
+      <div class="message-time">{{ message.time }}</div>
+    </div>
+  </div>
+
+  <div class="quick-replies">
+    <button
+      *ngFor="let reply of quickReplies"
+      (click)="sendQuickReply(reply)"
+      [disabled]="isLoading"
+    >
+      {{ reply }}
+    </button>
+  </div>
+
+  <div class="chatbot-footer">
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      placeholder="Type your message..."
+      [disabled]="isLoading"
+      (keyup.enter)="sendMessage()"
+    />
+
+    <button
+      (click)="sendMessage()"
+      [disabled]="isLoading"
+    >
+      Send
+    </button>
+  </div>
+
+</div>

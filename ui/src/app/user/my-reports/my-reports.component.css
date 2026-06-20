@@ -1,0 +1,65 @@
+/* ================= REPORT CARD ================= */
+.report-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.report-card h2 {
+  margin-bottom: 20px;
+}
+
+/* ================= TABLE ================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #f8f9fa;
+}
+
+th, td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  font-weight: 600;
+  font-size: 14px;
+  color: #555;
+}
+
+tr:hover {
+  background: #f9f9ff;
+}
+
+/* ================= STATUS BADGES ================= */
+.status-badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: black;
+  text-transform: capitalize;
+}
+
+/* Status colors */
+.pending {
+  background: #ffa94d;
+}
+
+.resolved {
+  background: #40c057;
+}
+
+.inprogress {
+  background: #4c6ef5;
+}
+
+/* ================= EMPTY MESSAGE ================= */
+.empty-message {
+  margin-top: 15px;
+  color: gray;
+}

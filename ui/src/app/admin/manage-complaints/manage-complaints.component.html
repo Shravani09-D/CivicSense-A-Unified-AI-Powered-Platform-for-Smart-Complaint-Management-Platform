@@ -1,0 +1,386 @@
+<div class="page">
+
+  <!-- Filters -->
+  <section class="card filter-card">
+
+    <div class="filters">
+
+      <!-- Search -->
+      <div class="filter-group search-box">
+        <input
+          type="text"
+          class="input"
+          placeholder="Search by user, category, area, or ID..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="applyFilters()"
+        />
+      </div>
+
+      <!-- Status -->
+      <div class="filter-group select-wrapper">
+        <select
+          class="input"
+          [(ngModel)]="selectedStatus"
+          (ngModelChange)="applyFilters()"
+        >
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+
+      <!-- Priority -->
+      <div class="filter-group select-wrapper">
+        <select
+          class="input"
+          [(ngModel)]="selectedPriority"
+          (ngModelChange)="applyFilters()"
+        >
+          <option value="">Select Severity</option>
+          <option value="1">Low</option>
+          <option value="2">Medium</option>
+          <option value="3">High</option>
+          <option value="4">Critical</option>
+          <option value="5">Emergency</option>
+        </select>
+      </div>
+
+      <!-- Category -->
+      <div class="filter-group select-wrapper">
+
+        <select
+          class="input"
+          [(ngModel)]="selectedCategory"
+          (ngModelChange)="applyFilters()"
+        >
+
+          <option value="">All Issues</option>
+
+          <option
+            *ngFor="let category of complaintCategories"
+            [value]="category"
+          >
+            {{ category }}
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-text">
+    Loading complaints...
+  </div>
+
+  <!-- Table -->
+  <section class="card table-card" *ngIf="!loading">
+
+    <div class="table-header">
+      <h3>All Complaints</h3>
+
+      <span class="count-badge">
+        {{ filteredComplaints.length }} Records
+      </span>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Category</th>
+            <th>Area</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let complaint of filteredComplaints">
+
+            <td class="id-cell">
+              {{ complaint.complaintId }}
+            </td>
+
+            <td>
+              {{ complaint.userName }}
+            </td>
+
+            <td>
+              {{ complaint.complaintType }}
+            </td>
+
+            <td>
+              {{ complaint.area }}
+            </td>
+
+            <!-- Priority -->
+            <td>
+
+              <span
+                class="badge"
+                [ngClass]="{
+                  'priority-low': complaint.severity === 1,
+                  'priority-medium': complaint.severity === 2,
+                  'priority-high': complaint.severity === 3,
+                  'priority-critical': complaint.severity === 4,
+                  'priority-emergency': complaint.severity === 5
+                }"
+              >
+                {{ getSeverityLabel(complaint.severity) }}
+              </span>
+
+            </td>
+
+            <!-- Status -->
+            <td>
+
+              <span
+                class="badge"
+                [ngClass]="{
+                  'status-pending': complaint.status === 'Pending',
+                  'status-progress': complaint.status === 'In Progress',
+                  'status-resolved': complaint.status === 'Resolved'
+                }"
+              >
+                {{ complaint.status }}
+              </span>
+
+            </td>
+
+            <!-- Date -->
+            <td>
+              {{ formatComplaintDate(complaint.complaintDate) }}
+            </td>
+
+            <!-- Actions -->
+            <td class="actions-col">
+
+              <div class="action-group">
+
+                <button
+                  class="action-btn view-btn"
+                  (click)="viewComplaint(complaint.complaintId)"
+                >
+                  View
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+          <!-- Empty -->
+          <tr *ngIf="filteredComplaints.length === 0">
+
+            <td colspan="8" class="empty-state">
+              No complaints found.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- Complaint Details Modal -->
+  <div class="modal-backdrop" *ngIf="showModal">
+
+    <div class="modal-card">
+
+      <!-- Header -->
+      <div class="modal-header">
+
+        <h3>Complaint Details</h3>
+
+        <button class="close-btn" (click)="closeModal()">
+          ×
+        </button>
+
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+
+        <div *ngIf="modalLoading">
+          Loading complaint details...
+        </div>
+
+        <div *ngIf="modalError" class="error-text">
+          {{ modalError }}
+        </div>
+
+        <ng-container *ngIf="!modalLoading && selectedComplaint as complaint">
+
+          <div class="detail-row">
+            <strong>Complaint ID:</strong>
+            {{ complaint.complaintId }}
+          </div>
+
+          <div class="detail-row">
+            <strong>User:</strong>
+            {{ complaint.userName }}
+          </div>
+
+          <div class="detail-row">
+            <strong>Category:</strong>
+            {{ complaint.complaintType }}
+          </div>
+
+          <div class="detail-row">
+            <strong>Area:</strong>
+            {{ complaint.area }}
+          </div>
+
+          <div class="detail-row">
+            <strong>Priority:</strong>
+            {{ getSeverityLabel(complaint.severity) }}
+          </div>
+
+          <!-- Status Update -->
+          <div class="detail-row">
+
+            <strong>Status:</strong>
+
+            <select
+              [(ngModel)]="complaint.status"
+              class="input status-select"
+            >
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+
+          </div>
+
+          <div class="detail-row">
+            <strong>Date:</strong>
+            {{ formatComplaintDate(complaint.complaintDate) }}
+          </div>
+
+          <!-- Proof Section -->
+          <div class="proof-section">
+
+            <h4>Uploaded Proof</h4>
+
+            <div
+              *ngIf="!complaint.files || complaint.files.length === 0"
+              class="no-proof"
+            >
+              No images or videos uploaded.
+            </div>
+
+            <div
+              class="media-grid"
+              *ngIf="complaint.files?.length > 0"
+            >
+
+              <div
+                class="media-card"
+                *ngFor="let file of complaint.files"
+              >
+
+                <!-- Image -->
+                <img
+                  *ngIf="file.fileType === 'image'"
+                  [src]="file.filePath"
+                  class="proof-image"
+                  (click)="openFullscreen(file)"
+                />
+
+                <!-- Video -->
+                <video
+                  *ngIf="file.fileType === 'video'"
+                  [src]="file.filePath"
+                  class="proof-video"
+                  controls
+                  (click)="openFullscreen(file)"
+                ></video>
+
+                <!-- Link -->
+                <a
+                  [href]="file.filePath"
+                  target="_blank"
+                  class="open-link"
+                >
+                  Open to View Proof
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Actions -->
+          <div class="modal-actions">
+
+            <button
+              class="update-btn"
+              (click)="updateStatus()"
+            >
+              Update Status
+            </button>
+
+          </div>
+
+        </ng-container>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Fullscreen Media -->
+<div
+  *ngIf="selectedMedia"
+  class="fullscreen-backdrop"
+  (click)="closeFullscreen()"
+>
+
+  <span class="close-fullscreen">
+    &times;
+  </span>
+
+  <div
+    class="fullscreen-content"
+    (click)="$event.stopPropagation()"
+  >
+
+    <!-- Image -->
+    <img
+      *ngIf="selectedMedia.fileType === 'image'"
+      [src]="selectedMedia.filePath"
+    />
+
+    <!-- Video -->
+    <video
+      *ngIf="selectedMedia.fileType === 'video'"
+      [src]="selectedMedia.filePath"
+      controls
+      autoplay
+    >
+    </video>
+
+  </div>
+
+</div>

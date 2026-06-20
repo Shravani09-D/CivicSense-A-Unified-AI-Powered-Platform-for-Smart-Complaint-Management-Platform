@@ -1,0 +1,177 @@
+.auth-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* LEFT PANEL */
+.left-panel {
+  width: 50%;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: white;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.left-panel h1 {
+  font-size: 22px;
+}
+
+.left-panel h2 {
+  margin-top: 60px;
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.left-panel ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.left-panel li {
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+.footer {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  width: 50%;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 400px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  margin-bottom: 5px;
+}
+
+.sub {
+  color: gray;
+  margin-bottom: 20px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tabs .active {
+  background: white;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.tabs a {
+  padding: 10px 20px;
+  cursor: pointer;
+  text-decoration: none;
+  border: none;
+  background: none;
+  font-size: 16px;
+}
+
+.tabs a.active {
+  font-weight: bold;
+  border-bottom: 2px solid #000;
+}
+
+/* FORM */
+.card form {
+  width: 100%;
+}
+
+label {
+  font-size: 14px;
+  margin-top: 10px;
+  display: block;
+}
+
+input,
+select,
+.btn-primary {
+  width: 100%;
+  height: 42px;
+  box-sizing: border-box;
+}
+
+input,
+select {
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-primary {
+  display: block;
+  margin-top: 20px;
+  padding: 0 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.terms {
+  font-size: 12px;
+  margin-top: 15px;
+  color: gray;
+  text-align: center;
+}
+
+.terms a {
+  color: gray;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.forgot-link {
+  text-align: right;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.forgot-link a {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}

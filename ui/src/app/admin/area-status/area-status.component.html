@@ -1,0 +1,103 @@
+<div class="page">
+
+  <!-- <section class="stats-grid">
+    <div class="card stat-card" *ngFor="let area of areas">
+      <div class="card-top">
+        <h4>{{ area.name }}</h4>
+
+        <span
+          class="status-dot"
+          [ngClass]="{
+            'dot-high': area.stress === 'High',
+            'dot-medium': area.stress === 'Moderate',
+            'dot-low': area.stress === 'Low'
+          }"
+        ></span>
+      </div>
+
+      <p class="stat-number">{{ area.complaints }}</p>
+
+      <div class="card-bottom">
+        <span
+          class="badge"
+          [ngClass]="{
+            'stress-high': area.stress === 'High',
+            'stress-medium': area.stress === 'Moderate',
+            'stress-low': area.stress === 'Low'
+          }"
+        >
+          {{ area.stress }} Stress
+        </span>
+
+        <small>Total Complaints</small>
+      </div>
+    </div>
+  </section> -->
+
+  <section class="card chart-card">
+  <div class="section-header">
+    <div>
+      <h3>Area Wise Complaint Summary</h3>
+      <p>Complaint distribution across all wards.</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="areaChart"></canvas>
+  </div>
+</section>
+
+  <section class="card table-card">
+    <div class="section-header">
+      <div>
+        <h3>Area Overview</h3>
+        <p>Detailed view of complaints and stress condition by area.</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Total Complaints</th>
+            <th>Stress Level</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let area of areas">
+            <td class="area-name">{{ area.name }}</td>
+            <td>{{ area.complaints }}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'stress-high': area.stress === 'High',
+                  'stress-medium': area.stress === 'Moderate',
+                  'stress-low': area.stress === 'Low'
+                }"
+              >
+                {{ area.stress }}
+              </span>
+            </td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'status-critical': area.status === 'Critical',
+                  'status-moderate': area.status === 'Moderate',
+                  'status-stable': area.status === 'Stable'
+                }"
+              >
+                {{ area.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

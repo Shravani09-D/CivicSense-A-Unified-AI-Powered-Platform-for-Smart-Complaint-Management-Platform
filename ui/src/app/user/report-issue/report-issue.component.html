@@ -1,0 +1,237 @@
+<div class="report-wrapper">
+
+  <div class="report-card">
+
+    <h2>Report Civic Issue</h2>
+
+    <!-- Complaint Type -->
+    <div class="form-group complaint-dropdown">
+
+      <label>Complaint Type</label>
+
+      <input
+        type="text"
+        [(ngModel)]="complaintType"
+        (input)="filterComplaintTypes()"
+        (focus)="showComplaintDropdown = true"
+        placeholder="Search or select complaint type"
+        autocomplete="off"
+      />
+
+      <div
+        class="dropdown-list"
+        *ngIf="showComplaintDropdown && filteredComplaintTypes.length > 0"
+      >
+
+        <div
+          class="dropdown-item"
+          *ngFor="let type of filteredComplaintTypes"
+          (click)="selectComplaintType(type)"
+        >
+          {{ type }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Area -->
+    <div class="form-group">
+
+      <label>Area</label>
+
+      <input
+        type="text"
+        [(ngModel)]="area"
+        placeholder="Enter area"
+      />
+
+    </div>
+
+    <!-- Severity -->
+    <div class="form-group">
+
+      <label>Severity</label>
+
+      <select [(ngModel)]="severity">
+
+        <option [ngValue]="null">
+          Select severity
+        </option>
+
+        <option [ngValue]="1">
+          1 - Low
+        </option>
+
+        <option [ngValue]="2">
+          2 - Medium
+        </option>
+
+        <option [ngValue]="3">
+          3 - High
+        </option>
+
+        <option [ngValue]="4">
+          4 - Critical
+        </option>
+
+        <option [ngValue]="5">
+          5 - Emergency
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- File Upload -->
+    <div class="form-group">
+
+      <label>Upload Image / File</label>
+
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+      />
+
+    </div>
+
+    <!-- Image Preview -->
+    <div class="preview-card" *ngIf="imagePreview">
+
+      <h3>Image Preview</h3>
+
+      <img [src]="imagePreview" alt="Preview" />
+
+    </div>
+
+    <!-- AI Processing Status -->
+    <div
+      class="processing-box"
+      *ngIf="isSubmitting"
+    >
+
+      <div class="spinner"></div>
+
+      <div class="processing-content">
+
+        <h4>AI Analysis in Progress</h4>
+
+        <p>
+          Uploading image and generating AI safety suggestions...
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      class="submit-btn"
+      [disabled]="isSubmitting"
+      (click)="submitComplaint()"
+    >
+
+      <span *ngIf="!isSubmitting">
+        Submit Complaint
+      </span>
+
+      <span
+        *ngIf="isSubmitting"
+        class="loading-content"
+      >
+
+        <span class="btn-spinner"></span>
+
+        Processing...
+
+      </span>
+
+    </button>
+
+    <!-- Success -->
+    <div
+      class="message success"
+      *ngIf="successMessage"
+    >
+      {{ successMessage }}
+    </div>
+
+    <!-- Error -->
+    <div
+      class="message error"
+      *ngIf="errorMessage"
+    >
+      {{ errorMessage }}
+    </div>
+
+    <!-- Result -->
+    <div
+      class="result-card"
+      *ngIf="complaintId"
+    >
+
+      <h3>Complaint Submitted Successfully</h3>
+
+      <p>
+        <strong>Complaint ID:</strong>
+        {{ complaintId }}
+      </p>
+
+      <div
+        *ngIf="aiSuggestion; else noAiBlock"
+        class="ai-result"
+      >
+
+        <div class="ai-header">
+
+          <h4>AI Safety Suggestion</h4>
+
+          <span
+            class="risk-badge"
+            [ngClass]="getRiskClass(aiSuggestion.riskLevel)"
+          >
+            {{ aiSuggestion.riskLevel }}
+          </span>
+
+        </div>
+
+        <p>
+          <strong>Issue Type:</strong>
+          {{ aiSuggestion.issueType }}
+        </p>
+
+        <p>
+          <strong>Security Measures:</strong>
+        </p>
+
+        <ul>
+
+          <li
+            *ngFor="let item of aiSuggestion.securityMeasures"
+          >
+            {{ item }}
+          </li>
+
+        </ul>
+
+        <p>
+          <strong>Admin Note:</strong>
+          {{ aiSuggestion.adminNote }}
+        </p>
+
+      </div>
+
+      <ng-template #noAiBlock>
+
+        <div class="no-ai">
+          AI suggestion not available.
+        </div>
+
+      </ng-template>
+
+    </div>
+
+  </div>
+
+</div>

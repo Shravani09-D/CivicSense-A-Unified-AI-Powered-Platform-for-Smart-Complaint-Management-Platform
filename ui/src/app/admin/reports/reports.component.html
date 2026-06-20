@@ -1,0 +1,398 @@
+<div class="page">
+
+  <!-- FILTERS -->
+  <section class="card filter-card">
+
+    <div class="filter-bar">
+
+      <!-- LEFT FILTERS -->
+      <div class="filter-left">
+
+        <!-- MAIN FILTER -->
+        <select
+          class="input"
+          [(ngModel)]="selectedPeriod"
+          (change)="onFilterChange()">
+
+          <option value="This Week">This Week</option>
+          <option value="This Month">This Month</option>
+          <option value="This Year">This Year</option>
+          <option value="Date Wise">Date Wise</option>
+          <option value="Month Wise">Month Wise</option>
+          <option value="Year Wise">Year Wise</option>
+
+        </select>
+
+        <!-- DATE FILTER -->
+        <input
+          *ngIf="selectedPeriod === 'Date Wise'"
+          type="date"
+          class="input"
+          [(ngModel)]="selectedDate"
+          (change)="onFilterChange()"
+        />
+
+        <!-- MONTH FILTER -->
+        <select
+          *ngIf="selectedPeriod === 'Month Wise'"
+          class="input"
+          [(ngModel)]="selectedMonth"
+          (change)="onFilterChange()">
+
+          <option value="">Select Month</option>
+
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+
+        </select>
+
+        <!-- YEAR FILTER -->
+        <select
+          *ngIf="selectedPeriod === 'Year Wise'"
+          class="input"
+          [(ngModel)]="selectedYear"
+          (change)="onFilterChange()">
+
+          <option value="">Select Year</option>
+
+          <option value="2023">2023</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+
+        </select>
+
+      </div>
+
+      <!-- EXPORT BUTTON -->
+      <div class="filter-right">
+
+        <button
+          class="export-btn"
+          (click)="exportReport()">
+
+          Export Report
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SUMMARY CARDS -->
+  <section class="stats-grid">
+
+    <!-- TOTAL -->
+    <div class="card stat-card">
+
+      <div class="stat-top">
+
+        <h4>Total Complaints</h4>
+
+        <span class="stat-icon neutral-dot"></span>
+
+      </div>
+
+      <p class="stat-number">
+
+        {{ totalComplaints }}
+
+      </p>
+
+      <small>
+
+        Overall complaints recorded
+
+      </small>
+
+    </div>
+
+    <!-- RESOLVED -->
+    <div class="card stat-card">
+
+      <div class="stat-top">
+
+        <h4>Resolved</h4>
+
+        <span class="stat-icon resolved-dot"></span>
+
+      </div>
+
+      <p class="stat-number resolved-text">
+
+        {{ resolvedComplaints }}
+
+      </p>
+
+      <small>
+
+        Successfully resolved complaints
+
+      </small>
+
+    </div>
+
+    <!-- PENDING -->
+    <div class="card stat-card">
+
+      <div class="stat-top">
+
+        <h4>Pending</h4>
+
+        <span class="stat-icon pending-dot"></span>
+
+      </div>
+
+      <p class="stat-number pending-text">
+
+        {{ pendingComplaints }}
+
+      </p>
+
+      <small>
+
+        Complaints waiting for action
+
+      </small>
+
+    </div>
+
+    <!-- IN PROGRESS -->
+    <div class="card stat-card">
+
+      <div class="stat-top">
+
+        <h4>In Progress</h4>
+
+        <span class="stat-icon progress-dot"></span>
+
+      </div>
+
+      <p class="stat-number progress-text">
+
+        {{ inProgressComplaints }}
+
+      </p>
+
+      <small>
+
+        Complaints currently being processed
+
+      </small>
+
+    </div>
+
+  </section>
+
+  <!-- CHARTS -->
+  <section class="chart-grid">
+
+    <!-- TREND -->
+    <div class="card chart-card">
+
+      <div class="section-header">
+
+        <div>
+
+          <h3>Complaint Trend</h3>
+
+          <p>
+            Daily or monthly complaint pattern overview.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="medium-chart">
+
+        <canvas id="trendChart"></canvas>
+
+      </div>
+
+    </div>
+
+    <!-- STATUS -->
+    <div class="card chart-card">
+
+      <div class="section-header">
+
+        <div>
+
+          <h3>Status Distribution</h3>
+
+          <p>
+            Complaint status split by category.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="medium-chart">
+
+        <canvas id="statusChart"></canvas>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CATEGORY CHART -->
+  <section class="card chart-card">
+
+    <div class="section-header">
+
+      <div>
+
+        <h3>Category Wise Complaints</h3>
+
+        <p>
+          Compare complaints across major categories.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="large-chart">
+
+      <canvas id="categoryChart"></canvas>
+
+    </div>
+
+  </section>
+
+  <!-- RECORD TABLE
+  <section class="card table-card">
+
+    <div class="section-header">
+
+      <div>
+
+        <h3>Complaint Records</h3>
+
+        <p>
+          All complaints fetched from database.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+
+            <th>Area</th>
+
+            <th>Complaint Type</th>
+
+            <th>Severity</th>
+
+            <th>Status</th>
+
+            <th>Date</th>
+
+            <th>User ID</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let record of filteredRecords">
+
+            <td>
+
+              {{ record.complaintId }}
+
+            </td>
+
+            <td>
+
+              {{ record.area }}
+
+            </td>
+
+            <td>
+
+              {{ record.complaintType }}
+
+            </td>
+
+            <td>
+
+              {{ record.severity }}
+
+            </td>
+
+            <td>
+
+              <span
+                class="status-badge"
+                [ngClass]="{
+                  'resolved-badge': record.status === 'Resolved',
+                  'pending-badge': record.status === 'Pending',
+                  'progress-badge': record.status === 'In Progress'
+                }">
+
+                {{ record.status }}
+
+              </span>
+
+            </td>
+
+            <td>
+
+              {{ record.complaintDate | date:'mediumDate' }}
+
+            </td>
+
+            <td>
+
+              {{ record.userId }}
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredRecords.length === 0">
+
+            <td colspan="7" class="no-data">
+
+              No complaint records found.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section> -->
+
+</div>

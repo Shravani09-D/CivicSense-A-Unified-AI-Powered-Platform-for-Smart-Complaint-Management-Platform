@@ -1,0 +1,145 @@
+<div class="auth-container">
+
+  <div class="left-panel">
+    <h1>CivicSense</h1>
+
+    <h2>
+      Smart monitoring for <br>
+      safer and calmer cities.
+    </h2>
+
+    <ul>
+      <li>✔ Citizen & authority access</li>
+      <li>✔ AI-driven stress insights</li>
+      <li>✔ Secure complaint handling</li>
+      <li>✔ Preventive governance</li>
+    </ul>
+
+    <p class="footer">© 2026 CivicSense. All rights reserved.</p>
+  </div>
+
+  <div class="right-panel">
+    <div class="card">
+
+      <h2>Create Account</h2>
+      <p class="sub">Register to access CivicSense</p>
+
+      <!-- Move TABS OUTSIDE FORM -->
+      <div class="tabs">
+        <button type="button" routerLink="/login">Login</button>
+        <button type="button" class="active">Register</button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+        <label>Full Name</label>
+        <input type="text" formControlName="FullName" placeholder="Enter Name">
+
+        <label>Email</label>
+        <input type="email" formControlName="Email" placeholder="name@example.com">
+
+        <div class="form-row">
+
+          <div class="form-group">
+            <label>Role</label>
+            <select formControlName="Role">
+              <option value="">--Select--</option>
+              <option value="User">Citizen</option>
+              <!-- <option value="Admin">Authority</option> -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" formControlName="PhoneNumber" placeholder="Enter phone number">
+          </div>
+
+        </div>
+
+        <label>Password</label>
+        <input type="password" formControlName="Password" placeholder=".........">
+
+
+        <button class="btn-primary" type="submit">
+          Create Account →
+        </button>
+
+        <p class="terms">
+  By clicking Create Account, you agree to our
+  <a (click)="openModal('terms', $event)">Terms</a>
+  and
+  <a (click)="openModal('privacy', $event)">Privacy Policy</a>.
+</p>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- POLICY MODAL -->
+<div class="policy-modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="policy-modal" (click)="$event.stopPropagation()">
+    <div class="policy-modal-header">
+      <h3>{{ modalTitle }}</h3>
+      <button type="button" class="policy-close-btn" (click)="closeModal()">×</button>
+    </div>
+
+    <div class="policy-modal-body">
+      <div *ngIf="modalType === 'terms'">
+        <h4>Terms & Conditions</h4>
+        <p>
+          By using CivicSense, you agree to provide accurate information and use the
+          platform only for genuine civic complaint registration and monitoring.
+        </p>
+        <p>
+          Users must not submit false, abusive, misleading, or harmful content.
+          Any misuse of the system may result in restricted access.
+        </p>
+        <p>
+          Complaint statuses such as Pending, In Progress, and Resolved are updated
+          by authorized personnel. Resolution time may vary depending on the issue.
+        </p>
+        <p>
+          Users may receive notifications through email related to registration,
+          complaint submission, and complaint updates.
+        </p>
+        <p>
+          This project is developed for academic purposes and may be improved over time.
+        </p>
+      </div>
+
+      <div *ngIf="modalType === 'privacy'">
+        <h4>Privacy Policy</h4>
+        <p>
+          CivicSense may collect details such as name, email address, phone number,
+          and complaint information for account creation and complaint handling.
+        </p>
+        <p>
+          Your data is stored securely and is accessible only to authorized personnel.
+        </p>
+        <p>
+          We do not sell or share your personal information with unauthorized parties.
+        </p>
+        <p>
+          Contact details may be used to send registration confirmations and complaint updates.
+        </p>
+        <p>
+          By using this platform, you consent to the collection and use of your
+          information as described in this Privacy Policy.
+        </p>
+      </div>
+    </div>
+
+    <div class="policy-modal-footer">
+  <button
+    type="button"
+    class="policy-ok-btn"
+    (click)="closeModal()"
+  >
+    Close
+  </button>
+</div>
+  </div>
+</div>

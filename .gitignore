@@ -1,0 +1,32 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.vs/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime uploads and local data
+backend/StressIndex/wwwroot/uploads/*
+!backend/StressIndex/wwwroot/uploads/.gitkeep
+
+# Local environment/config overrides
+*.env
+appsettings.Local.json

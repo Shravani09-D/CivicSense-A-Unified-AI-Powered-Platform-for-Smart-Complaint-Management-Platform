@@ -1,0 +1,32 @@
+<div class="layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">CivicSense</h2>
+
+    <nav>
+      <a routerLink="/user/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/user/report-issue" routerLinkActive="active">Report Issue</a>
+      <a routerLink="/user/my-reports" routerLinkActive="active">My Reports</a>
+      <a routerLink="/user/my-profile" routerLinkActive="active">My Profile</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <h2>{{ pageTitle }}</h2>
+
+      <div class="topbar-right">
+        <span>Welcome Back, <strong>{{ userName }}</strong></span>
+        <button class="logout-btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+<app-chatbot></app-chatbot>
